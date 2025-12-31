@@ -1,0 +1,410 @@
+:root {
+    --primary-red: #D21F3C;
+    --deep-red: #8B0000;
+    --soft-pink: #FFD1DC;
+    --gold: #F4E4BC;
+    /* Softer Ivory/Gold */
+    --text-light: #FFF8E7;
+    /* Ivory */
+    --bg-dark: #0f0c29;
+    --bg-gradient: linear-gradient(135deg, #1a0b0f 0%, #2b1f22 50%, #1f1c2c 100%);
+    /* Slightly warmer dark background */
+    --font-header: 'Great Vibes', cursive;
+    --font-sub: 'Playfair Display', serif;
+    --font-body: 'Playfair Display', serif;
+    --font-smiling: 'Dancing Script', cursive;
+    /* Smiling font */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-gradient);
+    color: var(--text-light);
+    font-family: var(--font-smiling), cursive;
+    /* Global Smiling Font */
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* --- Animated Background --- */
+#stars-container,
+#hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* --- Typography Utilities --- */
+h1,
+h2,
+h3 {
+    font-family: var(--font-sub);
+}
+
+.section-title {
+    font-family: var(--font-header);
+    font-size: 3.5rem;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 10px rgba(244, 228, 188, 0.3);
+}
+
+.glow-text {
+    text-shadow: 0 0 20px var(--primary-red), 0 0 40px var(--soft-pink);
+}
+
+.section-padding {
+    padding: 5rem 1rem;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* --- Hero Section --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-family: var(--font-sub);
+    letter-spacing: 2px;
+}
+
+.recipient-name {
+    font-family: var(--font-smiling), cursive;
+    /* Responsive font size: minimum 3rem, preferred 10vw, max 8rem */
+    font-size: clamp(3rem, 10vw, 8rem);
+    color: var(--primary-red);
+    margin-bottom: 2rem;
+    animation: pulse 2s infinite ease-in-out;
+    line-height: 1.2;
+}
+
+.countdown-container {
+    font-size: 1.5rem;
+    margin-bottom: 3rem;
+    font-family: var(--font-body);
+    background: rgba(0, 0, 0, 0.3);
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    border: 1px solid var(--gold);
+}
+
+#countdown {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--gold);
+    margin-top: 0.5rem;
+}
+
+.scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    font-size: 1rem;
+    opacity: 0.8;
+    animation: bounce 2s infinite;
+}
+
+/* --- Love Letter --- */
+.love-letter {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+}
+
+.letter-content {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    text-align: justify;
+    /* Or center depending on preference */
+    text-align-last: center;
+}
+
+.letter-content p {
+    margin-bottom: 1.5rem;
+}
+
+/* --- Memories Gallery --- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.memory-card {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    border-radius: 15px;
+    border: 1px solid var(--soft-pink);
+    transition: transform 0.3s ease;
+}
+
+.memory-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(210, 31, 60, 0.3);
+}
+
+.memory-card img {
+    width: 100%;
+    height: 300px;
+    /* Uniform height */
+    object-fit: contain;
+    /* Show full image */
+    background: rgba(0, 0, 0, 0.3);
+    /* Dark fitting background */
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.caption {
+    font-family: var(--font-header);
+    font-size: 1.5rem;
+    color: var(--soft-pink);
+}
+
+/* --- Wishes Cards --- */
+.wishes-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.wish-card {
+    background: linear-gradient(135deg, rgba(139, 0, 0, 0.2), rgba(0, 0, 0, 0.4));
+    padding: 2rem;
+    border-radius: 20px;
+    max-width: 300px;
+    border: 1px solid var(--gold);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.wish-card h3 {
+    color: var(--gold);
+    font-family: var(--font-sub);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+/* --- Final Message --- */
+.final-message {
+    min-height: 40vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.special-text {
+    font-family: var(--font-header);
+    font-size: 4rem;
+    background: -webkit-linear-gradient(var(--gold), var(--primary-red));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 2rem;
+}
+
+.glow-button {
+    background: transparent;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: var(--font-sub);
+    margin-top: 1rem;
+}
+
+.glow-button:hover {
+    background: var(--gold);
+    color: var(--deep-red);
+    box-shadow: 0 0 20px var(--gold);
+}
+
+.hidden {
+    display: none;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.visible {
+    display: block;
+    opacity: 1;
+    margin-top: 2rem;
+}
+
+.secret-text {
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--soft-pink);
+    border-left: 3px solid var(--gold);
+    padding-left: 20px;
+    display: inline-block;
+}
+
+/* --- Footer --- */
+footer {
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* --- Music Control --- */
+.music-control {
+    position: fixed;
+    bottom: 20px;
+    /* Moved to bottom */
+    right: 20px;
+    z-index: 1000;
+    /* Ensure it stays on top */
+}
+
+#music-btn {
+    background: rgba(0, 0, 0, 0.7);
+    /* Slightly darker for visibility */
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 12px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+#music-btn:hover {
+    background: var(--gold);
+    color: var(--deep-red);
+    transform: scale(1.05);
+}
+
+/* --- Animation Keyframes --- */
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        text-shadow: 0 0 10px var(--primary-red);
+    }
+
+    50% {
+        transform: scale(1.05);
+        text-shadow: 0 0 30px var(--primary-red);
+    }
+}
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-10px);
+    }
+
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 2s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scroll Animation Classes */
+.fade-in-scroll {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.fade-in-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .recent-name {
+        font-size: 3.5rem;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .section-title {
+        font-size: 2.5rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Heart Animation SVG styling if needed, but we'll specific shapes in JS */
+.heart {
+    position: absolute;
+    color: var(--primary-red);
+    font-size: 20px;
+    animation: floatUp 5s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+    }
+}
